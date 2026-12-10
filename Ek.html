@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>एक नज़र संगठन – गौ माता सेवा | Ek Nazar Sangathan</title>
+<meta name="description" content="एक नज़र संगठन – बेसहारा गौ माता की सेवा, चारा, इलाज और आश्रय। सेवा में सहयोग करें।">
+<meta name="theme-color" content="#173a2c">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Tiro+Devanagari+Hindi&display=swap">
+<style>
+:root{
+  --bg:#fbfaf5;--surf:#fff;--ink:#1c2a22;--mut:#5b6b62;
+  --g:#1f4d3a;--g2:#173a2c;--y:#e9a21a;--y2:#c9860c;--line:#e3e6dc;
+  --ok:#1a7f4b;--err:#b3261e;--warn:#b07d0a;--rad:14px;--sh:0 14px 34px rgba(23,58,44,.13);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#101a15;--surf:#17241d;--ink:#eef2ec;--mut:#9fb0a6;--g:#2f7556;--g2:#0d1a13;--line:#2a3b32;--sh:0 14px 34px rgba(0,0,0,.4)}
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Hind",system-ui,-apple-system,sans-serif;padding-top:env(safe-area-inset-top,0);overflow-x:hidden}
+h1,h2,h3,h4{font-family:"Tiro Devanagari Hindi","Noto Serif Devanagari",Georgia,serif;font-weight:400;line-height:1.28;margin:0 0 .5em}
+h1{font-size:clamp(1.85rem,5.4vw,3.2rem)}h2{font-size:clamp(1.4rem,3.6vw,2.05rem)}h3{font-size:1.18rem}h4{font-size:1.02rem}
+p{margin:0 0 1em;max-width:64ch}a{color:inherit}
+img,svg{max-width:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0);background:var(--g2);z-index:40}
+
+/* ---------- header ---------- */
+header{position:sticky;top:env(safe-area-inset-top,0);z-index:30;background:var(--g2);color:#fff;box-shadow:0 2px 14px rgba(0,0,0,.22)}
+.bar{max-width:1140px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 18px}
+.logo{display:flex;align-items:center;gap:10px;font:1.32rem "Tiro Devanagari Hindi",serif;text-decoration:none;color:#fff;white-space:nowrap}
+nav{display:flex;gap:2px;align-items:center}
+nav a{color:#e8efe9;text-decoration:none;padding:8px 13px;border-radius:99px;font-weight:500;font-size:.97rem;transition:background .2s,color .2s;white-space:nowrap}
+nav a:hover{background:rgba(255,255,255,.14)}
+nav a.on{background:var(--y);color:#2a1c00}
+.hright{display:flex;align-items:center;gap:8px}
+#lang{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:99px;padding:7px 14px;font:600 .88rem "Hind",sans-serif;cursor:pointer;white-space:nowrap;transition:background .2s}
+#lang:hover{background:rgba(255,255,255,.22)}
+#mb{display:none;background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:9px;padding:7px 13px;font:inherit;cursor:pointer}
+@media(max-width:960px){
+  #mb{display:block}
+  nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--g2);flex-direction:column;align-items:stretch;padding:8px 14px 16px;box-shadow:0 14px 24px rgba(0,0,0,.3)}
+  nav.open{display:flex}
+  nav a{padding:12px 14px;border-radius:10px}
+}
+
+/* ---------- status banner ---------- */
+.statusbar{background:rgba(233,162,26,.13);border-bottom:1px solid rgba(233,162,26,.3);color:var(--ink);font-size:.88rem;text-align:center;padding:8px 18px;position:relative;z-index:20}
+.statusbar b{color:var(--warn)}
+
+/* ---------- layout ---------- */
+main{min-height:70vh}
+.wrap{max-width:1140px;margin:auto;padding:46px 18px}
+.page{display:none}.page.on{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.gap{margin-top:46px}.gap-s{margin-top:20px}
+.two{display:grid;gap:34px;grid-template-columns:1.25fr .95fr;align-items:start}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+.sub{color:var(--mut);font-size:.9rem}
+.center{text-align:center}.center p{margin-inline:auto}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--y);color:#2a1c00;border:0;border-radius:11px;padding:13px 28px;font:600 1rem "Hind",sans-serif;text-decoration:none;cursor:pointer;position:relative;overflow:hidden;transition:transform .15s,filter .2s,box-shadow .2s;box-shadow:0 6px 18px rgba(233,162,26,.28)}
+.btn:hover{filter:brightness(1.06);transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+.btn.alt{background:transparent;color:#fff;border:1.6px solid rgba(255,255,255,.6);box-shadow:none}
+.btn.alt:hover{background:rgba(255,255,255,.12)}
+.btn.dark{background:var(--g);color:#fff;box-shadow:0 6px 18px rgba(31,77,58,.3)}
+.btn.wide{width:100%}
+.btn[disabled]{opacity:.6;cursor:wait;transform:none!important}
+.btn::after{content:"";position:absolute;top:0;left:-70%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.42),transparent);transform:skewX(-20deg);animation:shine 4s infinite}
+@keyframes shine{60%,100%{left:135%}}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(circle at 85% 18%,rgba(233,162,26,.3),transparent 46%),linear-gradient(125deg,var(--g2),var(--g))}
+.heroin{display:grid;grid-template-columns:1.15fr 1fr;gap:22px;align-items:center;padding:66px 18px 116px;position:relative;z-index:2;max-width:1140px;margin:auto}
+@media(max-width:860px){.heroin{grid-template-columns:1fr;padding:46px 18px 100px}}
+.hero h1 em{font-style:normal;color:var(--y)}
+.hero p{font-size:1.12rem;color:#e3eee6;max-width:48ch}
+.tag{display:inline-block;border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:5px 17px;font-size:.86rem;letter-spacing:.04em;margin-bottom:16px;background:rgba(255,255,255,.09)}
+.herocta{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.mandala{position:absolute;right:-130px;top:-130px;width:640px;height:640px;color:rgba(233,162,26,.2);animation:spin 100s linear infinite;pointer-events:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.scene{position:relative;display:flex;align-items:flex-end;justify-content:center;min-height:250px}
+.sun{position:absolute;width:250px;height:250px;border-radius:50%;background:radial-gradient(circle,#f6c453 0,#e9a21a 46%,rgba(233,162,26,0) 70%);opacity:.72;animation:pulse 5.5s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.12);opacity:.94}}
+.cow{position:relative;width:min(370px,92%);color:#fff;fill:currentColor;z-index:2}
+.cb{animation:bob 4.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-7px)}}
+.wave{position:absolute;left:0;bottom:-1px;width:100%;height:70px;z-index:3;animation:sway 10s ease-in-out infinite alternate;pointer-events:none}
+@keyframes sway{to{transform:translateX(-3%) scaleX(1.06)}}
+.petal{position:absolute;bottom:-24px;border-radius:50% 0;background:rgba(233,162,26,.68);animation:rise linear infinite;z-index:1;pointer-events:none}
+@keyframes rise{to{transform:translateY(-620px) rotate(320deg);opacity:0}}
+
+/* ---------- marquee ---------- */
+.marq{overflow:hidden;background:var(--surf);border-bottom:1px solid var(--line);padding:12px 0;white-space:nowrap}
+.mt{display:inline-flex;gap:30px;animation:mq 30s linear infinite;font:1.12rem "Tiro Devanagari Hindi",serif;color:var(--g)}
+.mt span:nth-child(even){color:var(--y)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ---------- cards ---------- */
+.card{background:var(--surf);border:1px solid var(--line);border-radius:var(--rad);padding:24px;transition:transform .3s,box-shadow .3s}
+.card:hover{transform:translateY(-5px);box-shadow:var(--sh)}
+.ic{width:54px;height:54px;padding:13px;border-radius:15px;background:rgba(233,162,26,.2);color:var(--g);stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:12px;transition:transform .3s}
+.card:hover .ic{transform:rotate(-8deg) scale(1.08)}
+.step{position:relative;padding:22px;border-radius:var(--rad);background:var(--surf);border:1px solid var(--line);overflow:hidden;transition:transform .3s,box-shadow .3s}
+.step:hover{transform:translateY(-5px);box-shadow:var(--sh)}
+.step b{display:flex;width:42px;height:42px;border-radius:50%;background:var(--g);color:#fff;align-items:center;justify-content:center;margin-bottom:12px;font:400 1.2rem "Tiro Devanagari Hindi",serif}
+
+/* ---------- stats ---------- */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:-58px;position:relative;z-index:5}
+.stat{background:var(--surf);border:1px solid var(--line);border-radius:var(--rad);padding:20px 16px;text-align:center;box-shadow:0 10px 26px rgba(23,58,44,.1)}
+.stat b{display:block;font:400 clamp(1.5rem,3.4vw,2rem) "Tiro Devanagari Hindi",serif;color:var(--g)}
+.stat span{font-size:.86rem;color:var(--mut)}
+
+/* ---------- progress ---------- */
+.goal{background:var(--surf);border:1px solid var(--line);border-radius:var(--rad);padding:24px}
+.barwrap{height:16px;border-radius:99px;background:var(--line);overflow:hidden;margin:12px 0 8px}
+.barfill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--y),#f6c453);width:0;transition:width 1.4s cubic-bezier(.22,1,.36,1)}
+.goalrow{display:flex;justify-content:space-between;font-size:.9rem;color:var(--mut);gap:10px;flex-wrap:wrap}
+
+/* ---------- forms ---------- */
+label{display:block;font-weight:600;margin:14px 0 5px;font-size:.96rem}
+label.chk{font-weight:400;display:flex;gap:9px;align-items:flex-start;margin-top:16px;line-height:1.5}
+label.chk input{width:auto;margin-top:4px;flex:none;accent-color:var(--g)}
+input,select,textarea{width:100%;font:inherit;padding:11px 13px;border:1.6px solid var(--line);border-radius:10px;background:var(--surf);color:var(--ink);transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--g);box-shadow:0 0 0 3px rgba(31,77,58,.13);outline:none}
+input.bad{border-color:var(--err)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 6px}
+.chip{border:1.6px solid var(--line);background:var(--surf);color:var(--ink);border-radius:99px;padding:8px 18px;font:500 .98rem "Hind",sans-serif;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.chip:hover{border-color:var(--g)}
+.chip.sel{background:var(--g);border-color:var(--g);color:#fff}
+.seg{display:flex;background:var(--line);border-radius:11px;padding:4px;gap:4px;margin:6px 0 4px}
+.seg button{flex:1;border:0;background:transparent;color:var(--ink);padding:10px;border-radius:8px;font:600 .96rem "Hind",sans-serif;cursor:pointer;transition:background .2s,color .2s}
+.seg button.sel{background:var(--surf);color:var(--g);box-shadow:0 2px 8px rgba(0,0,0,.1)}
+@media (prefers-color-scheme:dark){.seg button.sel{background:var(--g);color:#fff}}
+.row2{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+@media(max-width:520px){.row2{grid-template-columns:1fr}}
+.msg{margin-top:16px;padding:13px 15px;border-radius:11px;background:#e4f2e9;color:#14452b;display:none;border:1px solid #b9dcc6}
+.msg.err{background:#fde8e6;color:#8a1f14;border-color:#f3c3bd}
+.msg.warn{background:#fdf4dc;color:#7a5600;border-color:#f0d896}
+.msg.show{display:block;animation:fade .3s ease}
+.msg b{display:block;margin-bottom:4px}
+
+/* ---------- paybox ---------- */
+.paybox{display:none;margin-top:18px;border:1.6px dashed var(--y);border-radius:var(--rad);padding:20px;background:rgba(233,162,26,.07)}
+.paybox.show{display:block;animation:fade .35s ease}
+.paybox .upi{font:600 1.12rem ui-monospace,monospace;background:var(--surf);border:1px solid var(--line);border-radius:9px;padding:10px 14px;display:inline-block;margin:6px 0;letter-spacing:.03em;word-break:break-all}
+.ref{font:600 .95rem ui-monospace,monospace;color:var(--g);background:var(--surf);border:1px solid var(--line);border-radius:8px;padding:6px 12px;display:inline-block}
+.paysteps{margin:10px 0 14px;padding-left:22px;font-size:.94rem;color:var(--mut)}
+.paysteps li{margin-bottom:4px}
+
+/* ---------- plans ---------- */
+.plans{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));align-items:stretch}
+.plan{position:relative;background:var(--surf);border:1.6px solid var(--line);border-radius:16px;padding:26px 22px;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s,border-color .3s}
+.plan:hover{transform:translateY(-6px);box-shadow:var(--sh)}
+.plan.pop{border-color:var(--y);box-shadow:0 14px 32px rgba(233,162,26,.2)}
+.plan.pop::before{content:attr(data-pop);position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--y);color:#2a1c00;font:700 .74rem "Hind",sans-serif;letter-spacing:.06em;padding:4px 14px;border-radius:99px;white-space:nowrap}
+.plan h3{margin-bottom:2px}
+.plan .price{font:400 2.1rem "Tiro Devanagari Hindi",serif;color:var(--g);line-height:1.1;margin:10px 0 2px}
+.plan .price small{font-size:.9rem;color:var(--mut);font-family:"Hind",sans-serif}
+.plan ul{list-style:none;margin:16px 0 20px;padding:0;flex:1;font-size:.94rem}
+.plan li{padding:7px 0 7px 26px;position:relative;border-bottom:1px dashed var(--line)}
+.plan li:last-child{border:0}
+.plan li::before{content:"✓";position:absolute;left:0;top:6px;color:var(--ok);font-weight:700}
+
+/* ---------- donors ---------- */
+
+/* ---------- leaderboard ---------- */
+.lb-podium{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:28px 0 22px;align-items:end}
+.pod{position:relative;background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:28px 18px 20px;text-align:center;overflow:hidden;box-shadow:var(--sh)}
+.pod::before{content:"";position:absolute;inset:0 0 auto;height:6px;background:var(--medal)}
+.pod .medal{width:56px;height:56px;border-radius:50%;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font:700 1.45rem "Hind",sans-serif;color:#2a1c00;background:var(--medal);box-shadow:0 6px 16px rgba(0,0,0,.22)}
+.pod .pn{font-weight:700;font-size:1.28rem;line-height:1.3;word-break:break-word}
+.pod .pa{font:400 1.8rem "Tiro Devanagari Hindi",serif;color:var(--g);margin:6px 0 2px}
+.pod .pd{color:var(--mut);font-size:.9rem}
+.pod.r1{--medal:linear-gradient(135deg,#f8dc7a,#e9a21a)}
+.pod.r2{--medal:linear-gradient(135deg,#eef0f4,#a9b1bd)}
+.pod.r3{--medal:linear-gradient(135deg,#efbf98,#b9733c)}
+@media(min-width:700px){.pod.r1{padding-top:40px;padding-bottom:30px}}
+.lb-head{display:grid;grid-template-columns:44px 1fr auto;gap:12px;padding:0 16px 8px;color:var(--mut);font-size:.85rem;font-weight:600}
+.lb-row{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:14px 16px;background:var(--surf);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;transition:transform .2s,box-shadow .2s}
+.lb-row:hover{transform:translateX(4px);box-shadow:var(--sh)}
+.lb-row .rk{width:38px;height:38px;border-radius:50%;background:rgba(233,162,26,.2);color:var(--g);font-weight:700;display:flex;align-items:center;justify-content:center}
+.lb-row .nm{font-weight:700;font-size:1.08rem;line-height:1.3;word-break:break-word}
+.lb-row .dt{color:var(--mut);font-size:.88rem}
+.lb-row .am{font-weight:700;color:var(--g);font-size:1.12rem;white-space:nowrap}
+ul.donors{list-style:none;margin:0;padding:0}
+ul.donors li{display:flex;justify-content:space-between;gap:12px;padding:14px 4px;border-bottom:1px solid var(--line);align-items:center}
+ul.donors li.empty{color:var(--mut);border:1.6px dashed var(--line);border-radius:12px;justify-content:center;padding:30px;text-align:center}
+.amt{color:var(--g);font-weight:600;white-space:nowrap;font-size:1.02rem}
+.badge{display:inline-block;font-size:.72rem;background:rgba(31,77,58,.13);color:var(--g);border-radius:99px;padding:2px 10px;margin-left:6px;font-weight:600;vertical-align:middle}
+
+/* ---------- trust / faq ---------- */
+.trust{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.trust span{border:1.4px solid var(--line);background:var(--surf);border-radius:99px;padding:6px 15px;font-size:.84rem;color:var(--mut);display:inline-flex;align-items:center;gap:6px}
+.trust span::before{content:"•";color:var(--y);font-weight:700}
+details.faq{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:4px 18px;margin-bottom:10px;transition:border-color .2s}
+details.faq[open]{border-color:var(--g)}
+details.faq summary{cursor:pointer;font-weight:600;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{content:"+";font-size:1.4rem;color:var(--g);line-height:1;transition:transform .25s}
+details.faq[open] summary::after{transform:rotate(45deg)}
+details.faq p{padding-bottom:14px;color:var(--mut);margin:0}
+
+/* ---------- band / footer ---------- */
+.band{background:radial-gradient(circle at 12% 50%,rgba(233,162,26,.26),transparent 42%),var(--g2);color:#fff;text-align:center}
+.band .wrap{padding:52px 18px}
+.band p{color:#d6e4da;margin-inline:auto}
+footer{background:var(--g2);color:#cfdcd3}
+footer .foot{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));padding:44px 18px 22px;max-width:1140px;margin:auto}
+footer strong{color:#fff;display:block;margin-bottom:8px;font-size:1.02rem}
+footer a{text-decoration:none;transition:color .2s}footer a:hover{color:var(--y);text-decoration:underline}
+footer p{margin:0 0 .6em;font-size:.95rem}
+footer .reg-note{font-size:.82rem;color:#9fb3a7;margin-top:8px;border-top:1px solid rgba(255,255,255,.12);padding-top:10px}
+.copy{text-align:center;padding:16px 18px calc(20px + env(safe-area-inset-bottom,0));border-top:1px solid rgba(255,255,255,.12);font-size:.88rem;color:#9fb3a7}
+.wa{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0));width:58px;height:58px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.3);z-index:25;transition:transform .2s;animation:ring 2.8s infinite}
+.wa:hover{transform:scale(1.09)}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55),0 6px 18px rgba(0,0,0,.3)}70%,100%{box-shadow:0 0 0 20px rgba(37,211,102,0),0 6px 18px rgba(0,0,0,.3)}}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<!-- पंजीकरण स्थिति पट्टी -->
+<div class="statusbar" id="statusbar">
+  <b data-i18n="status.reg">पंजीकरण प्रक्रियाधीन है</b> · <span data-i18n="status.note">यह संगठन अभी पंजीकरण की प्रक्रिया में है। कोई भी सहयोग स्वेच्छा से दिया जाता है।</span>
+</div>
+
+<header>
+  <div class="bar">
+    <a class="logo" href="#home">
+      <svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#e9a21a"/><g fill="#173a2c"><path d="M12 5c1.5 2 1.5 4 0 6-1.5-2-1.5-4 0-6zM6 8c2.2.5 3.6 2 4 4.5-2.2-.5-3.6-2-4-4.5zm12 0c-.4 2.5-1.8 4-4 4.5.4-2.5 1.8-4 4-4.5z"/><path d="M5 14h14c-1 3.5-3.5 5-7 5s-6-1.5-7-5z"/></g></svg>
+      <span data-site="name">एक नज़र संगठन</span>
+    </a>
+    <div class="hright">
+      <button id="lang" type="button" aria-label="भाषा बदलें / Change language">🌐 EN</button>
+      <button id="mb" aria-label="मेन्यू" aria-expanded="false">☰</button>
+    </div>
+    <nav id="nav" aria-label="Main">
+      <a href="#home" data-p="home" data-i18n="nav.home">होम</a>
+      <a href="#donate" data-p="donate" data-i18n="nav.donate">दान करें</a>
+      <a href="#member" data-p="member" data-i18n="nav.member">सदस्यता</a>
+      <a href="#donors" data-p="donors" data-i18n="nav.donors">दानदाता</a>
+      <a href="#about" data-p="about" data-i18n="nav.about">हमारे बारे में</a>
+      <a href="#contact" data-p="contact" data-i18n="nav.contact">संपर्क</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ HOME ============ -->
+<section class="page" id="home">
+  <div class="hero" id="hero">
+    <svg class="mandala" viewBox="-100 -100 200 200" aria-hidden="true">
+      <defs><ellipse id="pt" cx="0" cy="-62" rx="9" ry="30"/></defs>
+      <g fill="none" stroke="currentColor" stroke-width="1">
+        <circle r="95"/><circle r="30"/>
+        <use href="#pt"/><use href="#pt" transform="rotate(30)"/><use href="#pt" transform="rotate(60)"/>
+        <use href="#pt" transform="rotate(90)"/><use href="#pt" transform="rotate(120)"/><use href="#pt" transform="rotate(150)"/>
+        <use href="#pt" transform="rotate(180)"/><use href="#pt" transform="rotate(210)"/><use href="#pt" transform="rotate(240)"/>
+        <use href="#pt" transform="rotate(270)"/><use href="#pt" transform="rotate(300)"/><use href="#pt" transform="rotate(330)"/>
+      </g>
+    </svg>
+    <div class="heroin">
+      <div>
+        <span class="tag" data-i18n="hero.tag">सेवा · संकल्प · समर्पण</span>
+        <h1 data-i18n-html="hero.title"><em>गौ माता</em> की सेवा,<br>हम सबका धर्म</h1>
+        <p data-i18n="hero.sub">आपका सहयोग बेसहारा गौ माता को चारा, इलाज और सुरक्षित आश्रय देता है।</p>
+        <div class="herocta">
+          <a class="btn" href="#donate" data-i18n="hero.cta1">सहयोग करें</a>
+          <a class="btn alt" href="#member" data-i18n="hero.cta2">सदस्य बनें</a>
+        </div>
+        <div class="trust" style="margin-top:22px">
+          <span data-i18n="trust.vol">स्वेच्छा से सहयोग</span>
+          <span data-i18n="trust.trans">पारदर्शी हिसाब</span>
+          <span data-i18n="trust.direct">सीधे सेवा में</span>
+        </div>
+      </div>
+      <div class="scene">
+        <div class="sun"></div>
+        <svg class="cow" viewBox="0 0 330 220" aria-hidden="true"><g class="cb">
+          <path d="M70 92q-34 8-28 58" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="42" cy="152" r="7"/>
+          <rect x="88" y="134" width="16" height="60" rx="6"/><rect x="118" y="138" width="16" height="56" rx="6"/>
+          <rect x="196" y="138" width="16" height="56" rx="6"/><rect x="224" y="134" width="16" height="60" rx="6"/>
+          <rect x="70" y="68" width="172" height="82" rx="38"/><ellipse cx="205" cy="68" rx="28" ry="15"/><rect x="222" y="66" width="52" height="62" rx="22"/>
+          <ellipse cx="266" cy="94" rx="30" ry="24"/><ellipse cx="290" cy="108" rx="16" ry="13"/><ellipse cx="240" cy="78" rx="15" ry="7" transform="rotate(-28 240 78)"/>
+          <path d="M258 72q-8-24 12-28M276 72q6-22-10-30" fill="none" stroke="#e9a21a" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="268" cy="89" r="3.5" fill="#173a2c"/><circle cx="297" cy="106" r="2.5" fill="#173a2c"/>
+          <ellipse cx="130" cy="100" rx="20" ry="13" fill="#173a2c" opacity=".2"/><ellipse cx="175" cy="125" rx="14" ry="9" fill="#173a2c" opacity=".2"/>
+          <g fill="#e9a21a"><rect x="88" y="190" width="16" height="6" rx="3"/><rect x="118" y="190" width="16" height="6" rx="3"/><rect x="196" y="190" width="16" height="6" rx="3"/><rect x="224" y="190" width="16" height="6" rx="3"/></g>
+        </g><path d="M10 204h310" stroke="#e9a21a" stroke-width="3" stroke-linecap="round" opacity=".7"/></svg>
+      </div>
+    </div>
+    <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path fill="var(--bg)" d="M0 40C240 80 480 0 720 30s480 50 720 10V80H0z"/></svg>
+  </div>
+
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat"><b id="stCows">0</b><span data-i18n="stat.cows">गौ माता की सेवा</span></div>
+      <div class="stat"><b id="stDonors">0</b><span data-i18n="stat.donors">सहयोगी परिवार</span></div>
+      <div class="stat"><b id="stRaised">₹0</b><span data-i18n="stat.raised">कुल सहयोग</span></div>
+      <div class="stat"><b>24×7</b><span data-i18n="stat.care">देखभाल और इलाज</span></div>
+    </div>
+
+    <h2 class="gap" data-i18n="impact.title">आपका सहयोग कहाँ लगता है</h2>
+    <div class="grid">
+      <div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-9 5-14 14-14 0 9-5 14-14 14zM5 19l8-8"/></svg><h3 data-i18n="impact1.t">हरा चारा और भूसा</h3><p data-i18n="impact1.d">रोज़ पौष्टिक चारा, ताकि कोई गौ माता भूखी न रहे।</p></div>
+      <div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><h3 data-i18n="impact2.t">इलाज और दवाइयाँ</h3><p data-i18n="impact2.d">बीमार और घायल गायों का पशु चिकित्सक से इलाज।</p></div>
+      <div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6"/></svg><h3 data-i18n="impact3.t">शेड और देखभाल</h3><p data-i18n="impact3.d">सर्दी, गर्मी और बारिश से बचाव के लिए छत और सफ़ाई।</p></div>
+      <div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v6c0 5-3.5 7.5-8 8-4.5-.5-8-3-8-8V7z"/><path d="M9 12l2 2 4-4"/></svg><h3 data-i18n="impact4.t">सुरक्षा और संरक्षण</h3><p data-i18n="impact4.d">बूढ़ी और बेसहारा गायों को जीवनभर सुरक्षित आश्रय।</p></div>
+    </div>
+
+    <h2 class="gap" data-i18n="goal.title">इस महीने का सेवा लक्ष्य</h2>
+    <div class="goal">
+      <div class="goalrow"><span id="goalTxt">—</span><span id="goalPct">0%</span></div>
+      <div class="barwrap"><div class="barfill" id="goalBar"></div></div>
+      <p class="sub" style="margin:6px 0 14px" data-i18n="goal.note">हर सहयोग सीधे गौ सेवा में लगता है। मिलकर लक्ष्य पूरा करें।</p>
+      <a class="btn dark" href="#donate" data-i18n="goal.cta">लक्ष्य पूरा करने में सहयोग करें</a>
+    </div>
+
+    <h2 class="gap" data-i18n="how.title">सहयोग कैसे करें</h2>
+    <div class="grid">
+      <div class="step"><b>1</b><h3 data-i18n="how1.t">राशि और विकल्प चुनें</h3><p data-i18n="how1.d">एक बार का सहयोग या मासिक सहयोग चुनें।</p></div>
+      <div class="step"><b>2</b><h3 data-i18n="how2.t">विवरण भरें</h3><p data-i18n="how2.d">नाम, मोबाइल और उद्देश्य दर्ज करें।</p></div>
+      <div class="step"><b>3</b><h3 data-i18n="how3.t">UPI से भुगतान</h3><p data-i18n="how3.d">सीधे UPI ऐप से भुगतान करें।</p></div>
+      <div class="step"><b>4</b><h3 data-i18n="how4.t">सेवा में लगे</h3><p data-i18n="how4.d">आपका सहयोग सीधे गौ माता की सेवा में लगता है।</p></div>
+    </div>
+
+    <h2 class="gap" data-i18n="recent.title">हाल के सहयोगी</h2>
+    <ul class="donors" id="recent"></ul>
+    <p class="gap-s"><a class="btn dark" href="#donors" data-i18n="recent.cta">सभी सहयोगी देखें</a></p>
+  </div>
+
+  <div class="band"><div class="wrap">
+    <h2 data-i18n="band.title">एक सहयोग, एक गौ माता की सेवा</h2>
+    <p data-i18n="band.sub">आज ही सहयोग करें और इस पुण्य कार्य का हिस्सा बनें।</p>
+    <a class="btn" href="#donate" data-i18n="band.cta">सहयोग करें</a>
+  </div></div>
+</section>
+
+<!-- ============ DONATE ============ -->
+<section class="page" id="donate"><div class="wrap two">
+  <div>
+    <h1 data-i18n="don.title">गौ सेवा में सहयोग करें</h1>
+    <p data-i18n="don.sub">राशि चुनें, विवरण भरें और UPI से भुगतान करें। चाहें तो नाम गुप्त रख सकते हैं।</p>
+    <form id="df" novalidate>
+      <label data-i18n="don.freq">सहयोग का प्रकार</label>
+      <div class="seg" id="freqSeg">
+        <button type="button" class="sel" data-freq="once" data-i18n="don.once">एक बार</button>
+        <button type="button" data-freq="monthly" data-i18n="don.monthly">मासिक</button>
+      </div>
+
+      <label data-i18n="don.amount">सहयोग राशि (₹)</label>
+      <div class="chips" id="chips"></div>
+      <input id="amt" type="number" inputmode="numeric" min="1" placeholder="अपनी राशि लिखें" data-i18n-ph="don.amtph">
+
+      <div class="row2">
+        <div><label for="nm" data-i18n="don.name">आपका नाम</label><input id="nm" autocomplete="name"></div>
+        <div><label for="ph" data-i18n="don.phone">मोबाइल नंबर</label><input id="ph" type="tel" inputmode="numeric" autocomplete="tel" maxlength="10"></div>
+      </div>
+
+      <label for="em" data-i18n="don.email">ईमेल (वैकल्पिक)</label>
+      <input id="em" type="email" autocomplete="email">
+
+      <label for="pur" data-i18n="don.purpose">सहयोग का उद्देश्य</label>
+      <select id="pur">
+        <option data-i18n="don.p1">हरा चारा</option>
+        <option data-i18n="don.p2">इलाज और दवाइयाँ</option>
+        <option data-i18n="don.p3">शेड और देखभाल</option>
+        <option data-i18n="don.p4">जहाँ सबसे ज़रूरी हो</option>
+      </select>
+
+      <label class="chk"><input id="anon" type="checkbox"> <span data-i18n="don.anon">मेरा नाम सूची में गुप्त रखें</span></label>
+
+      <p class="gap-s"><button class="btn dark wide" type="submit" data-i18n="don.submit">सहयोग दर्ज करें</button></p>
+      <div class="msg" id="dm" role="status"></div>
+
+      <div class="paybox" id="paybox">
+        <h4 data-i18n="pay.title">भुगतान पूरा करें</h4>
+        <p class="sub" data-i18n="pay.sub">नीचे दिए UPI ID पर भुगतान करें। भुगतान के बाद हम आपका सहयोग सत्यापित करेंगे।</p>
+        <ol class="paysteps">
+          <li data-i18n="pay.step1">UPI ऐप (PhonePe / GPay / Paytm) खोलें</li>
+          <li data-i18n="pay.step2">नीचे दिया UPI ID या "UPI ऐप में खोलें" बटन दबाएँ</li>
+          <li data-i18n="pay.step3">राशि भुगतान करें और स्क्रीनशॉट सुरक्षित रखें</li>
+          <li data-i18n="pay.step4">हम 24 घंटे में सत्यापित कर सूची में जोड़ेंगे</li>
+        </ol>
+        <div class="upi" id="upiId">—</div><br>
+        <a class="btn" id="upiBtn" href="#" data-i18n="pay.open">UPI ऐप में खोलें</a>
+        <p class="gap-s sub" style="margin-bottom:4px"><span data-i18n="pay.ref">संदर्भ संख्या</span>: <span class="ref" id="refId">—</span></p>
+        <p class="sub" style="margin:10px 0 0" data-i18n="pay.help">सहायता के लिए WhatsApp पर संपर्क करें।</p>
+      </div>
+    </form>
+  </div>
+
+  <aside class="card">
+    <h3 data-i18n="side.title">सहयोग से जुड़ी बातें</h3>
+    <p data-i18n-html="side.body">• सहयोग पूर्णतः स्वैच्छिक है।<br>• संगठन अभी पंजीकरण प्रक्रिया में है।<br>• हर सहयोग का हिसाब पारदर्शी रखा जाएगा।<br>• किसी भी सहायता के लिए संपर्क करें।</p>
+  </aside>
+</div></section>
+
+<!-- ============ MEMBERSHIP ============ -->
+<section class="page" id="member"><div class="wrap">
+  <h1 data-i18n="mem.title">सदस्यता – मासिक सेवा सहयोग</h1>
+  <p data-i18n="mem.sub">हर महीने एक निश्चित राशि देकर गौ माता की सेवा में निरंतर सहयोग करें। सदस्यों को सेवा गतिविधियों की जानकारी मिलती है।</p>
+
+  <div class="seg" id="durSeg" style="max-width:340px;margin:18px 0 26px">
+    <button type="button" class="sel" data-dur="monthly" data-i18n="mem.monthly">मासिक</button>
+    <button type="button" data-dur="yearly" data-i18n="mem.yearly">वार्षिक (10% छूट)</button>
+  </div>
+
+  <div class="plans" id="plans"></div>
+
+  <div class="two gap">
+    <div>
+      <h2 data-i18n="mem.form.title">सदस्यता फॉर्म</h2>
+      <form id="mf" novalidate>
+        <label for="mplan" data-i18n="mem.form.plan">चुनी गई योजना</label>
+        <select id="mplan"></select>
+
+        <div class="row2">
+          <div><label for="mn" data-i18n="mem.form.name">पूरा नाम</label><input id="mn" autocomplete="name"></div>
+          <div><label for="mp" data-i18n="mem.form.phone">मोबाइल नंबर</label><input id="mp" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel"></div>
+        </div>
+
+        <label for="me" data-i18n="mem.form.email">ईमेल</label>
+        <input id="me" type="email" autocomplete="email">
+
+        <label for="mad" data-i18n="mem.form.addr">पता (वैकल्पिक)</label>
+        <input id="mad" autocomplete="street-address">
+
+        <label class="chk"><input id="magree" type="checkbox"> <span data-i18n="mem.form.agree">मैं नियमों और मासिक सहयोग की शर्तों से सहमत हूँ।</span></label>
+
+        <p class="gap-s"><button class="btn dark wide" type="submit" data-i18n="mem.form.submit">सदस्यता शुरू करें</button></p>
+        <div class="msg" id="mm" role="status"></div>
+      </form>
+    </div>
+    <aside class="card">
+      <h3 data-i18n="mem.ben.title">सदस्यता के लाभ</h3>
+      <ul style="padding-left:20px;margin:0 0 14px" data-i18n-html="mem.ben.body">
+        <li>आपका नाम सहयोगी सूची में</li>
+        <li>मासिक सेवा रिपोर्ट</li>
+        <li>विशेष कार्यक्रमों में आमंत्रण</li>
+      </ul>
+      <p class="sub" data-i18n="mem.ben.note">सदस्यता कभी भी रोकी जा सकती है।</p>
+    </aside>
+  </div>
+</div></section>
+
+<!-- ============ DONORS ============ -->
+<section class="page" id="donors"><div class="wrap">
+  <h1 data-i18n="dn.title">हमारे सहयोगी</h1>
+  <p data-i18n="dn.sub">गौ माता की सेवा में सहयोग देने वाले सभी परिवारों का हृदय से आभार।</p>
+  <div id="board"></div>
+</div></section>
+
+<!-- ============ ABOUT ============ -->
+<section class="page" id="about"><div class="wrap">
+  <h1 data-i18n="ab.title">हमारे बारे में</h1>
+  <p data-i18n="ab.sub">हम बेसहारा, बीमार और बूढ़ी गायों को आश्रय, चारा और इलाज देने का प्रयास करते हैं। हमारा मानना है कि गौ माता की सेवा समाज की सेवा है।</p>
+
+  <div class="card" style="border-color:var(--y);background:rgba(233,162,26,.06);margin-top:20px">
+    <h3 data-i18n="ab.reg.title">पंजीकरण स्थिति</h3>
+    <p data-i18n="ab.reg.body">यह संगठन अभी <b>पंजीकरण प्रक्रिया में है</b>। हम पारदर्शिता के साथ बता रहे हैं ताकि कोई भ्रम न हो। पंजीकरण पूरा होते ही आधिकारिक जानकारी यहाँ प्रकाशित की जाएगी।</p>
+  </div>
+
+  <div class="grid gap-s">
+    <div class="card"><h3 data-i18n="ab.m1.t">हमारा उद्देश्य</h3><p data-i18n="ab.m1.d">हर बेसहारा गाय को सम्मान के साथ भोजन, छाया और देखभाल देना।</p></div>
+    <div class="card"><h3 data-i18n="ab.m2.t">पारदर्शिता</h3><p data-i18n="ab.m2.d">हर सहयोग और उसका उपयोग सहयोगियों के सामने रखा जाएगा।</p></div>
+    <div class="card"><h3 data-i18n="ab.m3.t">हमारी टीम</h3><p data-i18n="ab.m3.d">सेवादार, पशु चिकित्सक और स्वयंसेवक मिलकर रोज़ सेवा करते हैं।</p></div>
+  </div>
+
+  <h2 class="gap" data-i18n="faq.title">अक्सर पूछे जाने वाले प्रश्न</h2>
+  <div id="faq"></div>
+</div></section>
+
+<!-- ============ CONTACT ============ -->
+<section class="page" id="contact"><div class="wrap two">
+  <div>
+    <h1 data-i18n="ct.title">संपर्क करें</h1>
+    <p data-i18n="ct.sub">सेवा या सहयोग के बारे में हमें लिखें।</p>
+    <form id="cf" novalidate>
+      <label for="cn" data-i18n="ct.name">नाम</label><input id="cn" autocomplete="name">
+      <label for="cp" data-i18n="ct.contact">मोबाइल या ईमेल</label><input id="cp">
+      <label for="cm" data-i18n="ct.msg">संदेश</label><textarea id="cm" rows="4"></textarea>
+      <p class="gap-s"><button class="btn dark" type="submit" data-i18n="ct.submit">संदेश भेजें</button></p>
+      <div class="msg" id="cmsg" role="status"></div>
+    </form>
+  </div>
+  <aside class="card">
+    <h3 data-i18n="ct.addrTitle">हमारा पता</h3>
+    <div id="cinfo"></div>
+  </aside>
+</div></section>
+
+</main>
+
+<footer>
+  <div class="foot">
+    <div>
+      <strong data-site="name">एक नज़र संगठन</strong>
+      <p data-i18n="ft.tag">गौ माता की सेवा ही सच्ची पूजा है।</p>
+      <p class="reg-note" data-i18n="ft.reg">पंजीकरण प्रक्रियाधीन · पारदर्शी · स्वैच्छिक सहयोग</p>
+    </div>
+    <div>
+      <strong data-i18n="ft.pages">पेज</strong>
+      <p>
+        <a href="#home" data-i18n="nav.home">होम</a><br>
+        <a href="#donate" data-i18n="nav.donate">दान करें</a><br>
+        <a href="#member" data-i18n="nav.member">सदस्यता</a><br>
+        <a href="#donors" data-i18n="nav.donors">दानदाता</a><br>
+        <a href="#about" data-i18n="nav.about">हमारे बारे में</a><br>
+        <a href="#contact" data-i18n="nav.contact">संपर्क</a>
+      </p>
+    </div>
+    <div>
+      <strong data-i18n="ft.contact">संपर्क</strong>
+      <div id="finfo"></div>
+    </div>
+  </div>
+  <div class="copy">© <span id="yr"></span> <span data-site="name">एक नज़र संगठन</span> · <span data-i18n="ft.rights">सर्वाधिकार सुरक्षित</span></div>
+</footer>
+
+<a class="wa" id="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path fill="#fff" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.3.6 4.4 1.7 6.3L3 29l7.3-1.9c1.8 1 3.8 1.5 5.8 1.5 7 0 12.7-5.7 12.7-12.7S23 3 16 3zm0 23.2c-1.9 0-3.7-.5-5.2-1.5l-.4-.2-4.3 1.1 1.2-4.2-.3-.4a10.4 10.4 0 1 1 9 5.2zm5.7-7.8c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2.1-.4 0-.5l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1.1 1.1-1.1 2.6s1.1 3 1.3 3.3c.2.2 2.2 3.4 5.3 4.7.7.3 1.3.5 1.8.7.7.2 1.4.2 2 .1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.4z"/></svg>
+</a>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+/* =========================================================
+   ⚙️  CONFIG — यहाँ अपनी जानकारी भरें
+   ========================================================= */
+const SITE = {
+  name: "एक नज़र संगठन",
+  nameEn: "Ek Nazar Sangathan",
+  whatsapp: "",              // ⬅️ e.g. "919876543210" (without +)  — खाली छोड़ने पर बटन छिप जाएगा
+  phone: "",                 // ⬅️ e.g. "+91 98765 43210"
+  email: "",                 // ⬅️ e.g. "info@eknazar.org"
+  address: "",               // ⬅️ e.g. "गौशाला, ग्राम ..., जिला ..."
+  upi: "",                   // ⬅️ e.g. "yourname@paytm"  — खाली = UPI स्क्रीन नहीं दिखेगी
+  goal: 50000,               // इस माह का सहयोग लक्ष्य (₹)
+  cows: 0                    // वर्तमान में सेवा में गौ माताएँ (0 = जल्द शुरू)
+};
+
+/* Firebase Console > Project settings > Your apps > Web app से config यहाँ चिपकाएँ */
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyAwp9ED9ACXT6mlxkVzFJrVL_GAyqxDPjA",
+  authDomain: "ek-nazar-ngo.firebaseapp.com",
+  projectId: "ek-nazar-ngo",
+  storageBucket: "ek-nazar-ngo.firebasestorage.app",
+  messagingSenderId: "945742315270",
+  appId: "1:945742315270:web:9e92d92808c267b54ba887",
+  measurementId: "G-MSTFFFSR2J"
+};
+
+/* =========================================================
+   🌐 TRANSLATIONS
+   ========================================================= */
+const I18N = {
+  hi: {
+    "status.reg":"पंजीकरण प्रक्रियाधीन है",
+    "status.note":"यह संगठन अभी पंजीकरण की प्रक्रिया में है। कोई भी सहयोग स्वेच्छा से दिया जाता है।",
+    "nav.home":"होम","nav.donate":"दान करें","nav.member":"सदस्यता","nav.donors":"दानदाता","nav.about":"हमारे बारे में","nav.contact":"संपर्क",
+    "hero.tag":"सेवा · संकल्प · समर्पण",
+    "hero.title":"<em>गौ माता</em> की सेवा,<br>हम सबका धर्म",
+    "hero.sub":"आपका सहयोग बेसहारा गौ माता को चारा, इलाज और सुरक्षित आश्रय देता है।",
+    "hero.cta1":"सहयोग करें","hero.cta2":"सदस्य बनें",
+    "trust.vol":"स्वेच्छा से सहयोग","trust.trans":"पारदर्शी हिसाब","trust.direct":"सीधे सेवा में",
+    "stat.cows":"गौ माता की सेवा","stat.donors":"सहयोगी परिवार","stat.raised":"कुल सहयोग","stat.care":"देखभाल और इलाज",
+    "impact.title":"आपका सहयोग कहाँ लगता है",
+    "impact1.t":"हरा चारा और भूसा","impact1.d":"रोज़ पौष्टिक चारा, ताकि कोई गौ माता भूखी न रहे।",
+    "impact2.t":"इलाज और दवाइयाँ","impact2.d":"बीमार और घायल गायों का पशु चिकित्सक से इलाज।",
+    "impact3.t":"शेड और देखभाल","impact3.d":"सर्दी, गर्मी और बारिश से बचाव के लिए छत और सफ़ाई।",
+    "impact4.t":"सुरक्षा और संरक्षण","impact4.d":"बूढ़ी और बेसहारा गायों को जीवनभर सुरक्षित आश्रय।",
+    "goal.title":"इस महीने का सेवा लक्ष्य","goal.note":"हर सहयोग सीधे गौ सेवा में लगता है। मिलकर लक्ष्य पूरा करें।","goal.cta":"लक्ष्य पूरा करने में सहयोग करें",
+    "how.title":"सहयोग कैसे करें",
+    "how1.t":"राशि और विकल्प चुनें","how1.d":"एक बार का सहयोग या मासिक सहयोग चुनें।",
+    "how2.t":"विवरण भरें","how2.d":"नाम, मोबाइल और उद्देश्य दर्ज करें।",
+    "how3.t":"UPI से भुगतान","how3.d":"सीधे UPI ऐप से भुगतान करें।",
+    "how4.t":"सेवा में लगे","how4.d":"आपका सहयोग सीधे गौ माता की सेवा में लगता है।",
+    "recent.title":"हाल के सहयोगी","recent.cta":"सभी सहयोगी देखें",
+    "band.title":"एक सहयोग, एक गौ माता की सेवा","band.sub":"आज ही सहयोग करें और इस पुण्य कार्य का हिस्सा बनें।","band.cta":"सहयोग करें",
+    "don.title":"गौ सेवा में सहयोग करें","don.sub":"राशि चुनें, विवरण भरें और UPI से भुगतान करें। चाहें तो नाम गुप्त रख सकते हैं।",
+    "don.freq":"सहयोग का प्रकार","don.once":"एक बार","don.monthly":"मासिक",
+    "don.amount":"सहयोग राशि (₹)","don.amtph":"अपनी राशि लिखें",
+    "don.name":"आपका नाम","don.phone":"मोबाइल नंबर",
+    "don.email":"ईमेल (वैकल्पिक)",
+    "don.purpose":"सहयोग का उद्देश्य","don.p1":"हरा चारा","don.p2":"इलाज और दवाइयाँ","don.p3":"शेड और देखभाल","don.p4":"जहाँ सबसे ज़रूरी हो",
+    "don.anon":"मेरा नाम सूची में गुप्त रखें","don.submit":"सहयोग दर्ज करें",
+    "pay.title":"भुगतान पूरा करें","pay.sub":"नीचे दिए UPI ID पर भुगतान करें। भुगतान के बाद हम आपका सहयोग सत्यापित करेंगे।",
+    "pay.step1":"UPI ऐप (PhonePe / GPay / Paytm) खोलें",
+    "pay.step2":"नीचे दिया UPI ID या 'UPI ऐप में खोलें' बटन दबाएँ",
+    "pay.step3":"राशि भुगतान करें और स्क्रीनशॉट सुरक्षित रखें",
+    "pay.step4":"हम 24 घंटे में सत्यापित कर सूची में जोड़ेंगे",
+    "pay.open":"UPI ऐप में खोलें","pay.ref":"संदर्भ संख्या",
+    "pay.help":"सहायता के लिए WhatsApp पर संपर्क करें।",
+    "pay.noupi":"UPI ID अभी सेट नहीं है। कृपया संपर्क पेज से हमसे संपर्क करें।",
+    "side.title":"सहयोग से जुड़ी बातें",
+    "side.body":"• सहयोग पूर्णतः स्वैच्छिक है।<br>• संगठन अभी पंजीकरण प्रक्रिया में है।<br>• हर सहयोग का हिसाब पारदर्शी रखा जाएगा।<br>• किसी भी सहायता के लिए संपर्क करें।",
+    "mem.title":"सदस्यता – मासिक सेवा सहयोग",
+    "mem.sub":"हर महीने एक निश्चित राशि देकर गौ माता की सेवा में निरंतर सहयोग करें। सदस्यों को सेवा गतिविधियों की जानकारी मिलती है।",
+    "mem.monthly":"मासिक","mem.yearly":"वार्षिक (10% छूट)",
+    "mem.form.title":"सदस्यता फॉर्म","mem.form.plan":"चुनी गई योजना","mem.form.name":"पूरा नाम","mem.form.phone":"मोबाइल नंबर",
+    "mem.form.email":"ईमेल","mem.form.addr":"पता (वैकल्पिक)","mem.form.agree":"मैं नियमों और मासिक सहयोग की शर्तों से सहमत हूँ।","mem.form.submit":"सदस्यता शुरू करें",
+    "mem.ben.title":"सदस्यता के लाभ","mem.ben.body":"<li>आपका नाम सहयोगी सूची में</li><li>मासिक सेवा रिपोर्ट</li><li>विशेष कार्यक्रमों में आमंत्रण</li>",
+    "mem.ben.note":"सदस्यता कभी भी रोकी जा सकती है।",
+    "dn.title":"सहयोगी लीडर बोर्ड","dn.date":"दिनांक","dn.sub":"गौ माता की सेवा में सहयोग देने वाले सभी परिवारों का हृदय से आभार।",
+    "ab.title":"हमारे बारे में","ab.sub":"हम बेसहारा, बीमार और बूढ़ी गायों को आश्रय, चारा और इलाज देने का प्रयास करते हैं। हमारा मानना है कि गौ माता की सेवा समाज की सेवा है।",
+    "ab.reg.title":"पंजीकरण स्थिति",
+    "ab.reg.body":"यह संगठन अभी <b>पंजीकरण प्रक्रिया में है</b>। हम पारदर्शिता के साथ बता रहे हैं ताकि कोई भ्रम न हो। पंजीकरण पूरा होते ही आधिकारिक जानकारी यहाँ प्रकाशित की जाएगी।",
+    "ab.m1.t":"हमारा उद्देश्य","ab.m1.d":"हर बेसहारा गाय को सम्मान के साथ भोजन, छाया और देखभाल देना।",
+    "ab.m2.t":"पारदर्शिता","ab.m2.d":"हर सहयोग और उसका उपयोग सहयोगियों के सामने रखा जाएगा।",
+    "ab.m3.t":"हमारी टीम","ab.m3.d":"सेवादार, पशु चिकित्सक और स्वयंसेवक मिलकर रोज़ सेवा करते हैं।",
+    "faq.title":"अक्सर पूछे जाने वाले प्रश्न",
+    "ct.title":"संपर्क करें","ct.sub":"सेवा या सहयोग के बारे में हमें लिखें।",
+    "ct.name":"नाम","ct.contact":"मोबाइल या ईमेल","ct.msg":"संदेश","ct.submit":"संदेश भेजें","ct.addrTitle":"हमारा पता",
+    "ft.tag":"गौ माता की सेवा ही सच्ची पूजा है।","ft.pages":"पेज","ft.contact":"संपर्क","ft.rights":"सर्वाधिकार सुरक्षित",
+    "ft.reg":"पंजीकरण प्रक्रियाधीन · पारदर्शी · स्वैच्छिक सहयोग",
+    "js.chip":"₹{v}",
+    "js.thanks":"धन्यवाद {n} जी! आपका {a} का सहयोग दर्ज हो गया। संदर्भ: {r}",
+    "js.memThanks":"धन्यवाद {n} जी! आपकी {p} सदस्यता दर्ज हो गई। संदर्भ: {r}",
+    "js.errAmt":"कृपया सहयोग राशि चुनें या लिखें।",
+    "js.errName":"कृपया अपना नाम लिखें।",
+    "js.errPhone":"कृपया 10 अंकों का सही मोबाइल नंबर लिखें।",
+    "js.errEmail":"कृपया सही ईमेल लिखें।",
+    "js.errAgree":"कृपया शर्तों से सहमति दें।",
+    "js.errContact":"कृपया नाम, संपर्क और संदेश तीनों भरें।",
+    "js.saveFail":"अभी दर्ज नहीं हो सका। कृपया कुछ देर बाद फिर कोशिश करें।",
+    "js.msgOk":"आपका संदेश मिल गया। हम जल्द संपर्क करेंगे।",
+    "js.anon":"गुप्त सहयोगी","js.donor":"सहयोगी","js.member":"सदस्य",
+    "js.empty":"सहयोगियों की सूची जल्द यहाँ दिखाई देगी।",
+    "js.month":"माह","js.year":"वर्ष","js.perMonth":"/माह","js.perYear":"/वर्ष",
+    "js.popular":"सर्वाधिक लोकप्रिय",
+    "js.plan1":"साधक","js.plan2":"सेवक","js.plan3":"संरक्षक",
+    "js.goalTxt":"₹{r} जुटाए · लक्ष्य ₹{t}",
+    "js.infoEmpty":"संपर्क जानकारी जल्द जोड़ी जाएगी।",
+    "js.addr":"पता","js.phone":"फ़ोन","js.email":"ईमेल"
+  },
+  en: {
+    "status.reg":"Registration in progress",
+    "status.note":"This organisation is currently in the registration process. All contributions are voluntary.",
+    "nav.home":"Home","nav.donate":"Donate","nav.member":"Membership","nav.donors":"Donors","nav.about":"About","nav.contact":"Contact",
+    "hero.tag":"Service · Resolve · Dedication",
+    "hero.title":"Serving <em>Gau Mata</em>,<br>a duty for us all",
+    "hero.sub":"Your contribution provides fodder, medical care and safe shelter to abandoned cows.",
+    "hero.cta1":"Contribute","hero.cta2":"Become a Member",
+    "trust.vol":"Voluntary Contribution","trust.trans":"Transparent","trust.direct":"Directly to Service",
+    "stat.cows":"Cows Cared For","stat.donors":"Supporter Families","stat.raised":"Total Raised","stat.care":"Care & Treatment",
+    "impact.title":"Where Your Contribution Goes",
+    "impact1.t":"Green Fodder & Hay","impact1.d":"Nutritious fodder every day so no cow sleeps hungry.",
+    "impact2.t":"Treatment & Medicine","impact2.d":"Veterinary care for sick and injured cows.",
+    "impact3.t":"Shelter & Care","impact3.d":"Roof and cleanliness to protect from heat, cold and rain.",
+    "impact4.t":"Safety & Protection","impact4.d":"Lifelong safe shelter for old and abandoned cows.",
+    "goal.title":"This Month's Service Goal","goal.note":"Every contribution goes directly to cow care. Let's reach the goal together.","goal.cta":"Help Us Reach the Goal",
+    "how.title":"How to Contribute",
+    "how1.t":"Choose Amount & Option","how1.d":"Pick a one-time contribution or monthly support.",
+    "how2.t":"Fill Your Details","how2.d":"Enter your name, mobile and purpose.",
+    "how3.t":"Pay via UPI","how3.d":"Pay directly through your UPI app.",
+    "how4.t":"Serve the Cause","how4.d":"Your contribution goes directly to serving Gau Mata.",
+    "recent.title":"Recent Supporters","recent.cta":"View All Supporters",
+    "band.title":"One Contribution, One Cow Served","band.sub":"Support today and be part of this noble cause.","band.cta":"Contribute",
+    "don.title":"Contribute to Cow Service","don.sub":"Choose an amount, fill your details and pay via UPI. You may keep your name anonymous.",
+    "don.freq":"Contribution Type","don.once":"One-time","don.monthly":"Monthly",
+    "don.amount":"Contribution Amount (₹)","don.amtph":"Enter your amount",
+    "don.name":"Your Name","don.phone":"Mobile Number",
+    "don.email":"Email (optional)",
+    "don.purpose":"Purpose of Contribution","don.p1":"Green Fodder","don.p2":"Treatment & Medicine","don.p3":"Shelter & Care","don.p4":"Where Most Needed",
+    "don.anon":"Keep my name anonymous in list","don.submit":"Record Contribution",
+    "pay.title":"Complete Your Payment","pay.sub":"Pay to the UPI ID below. We will verify your contribution after payment.",
+    "pay.step1":"Open your UPI app (PhonePe / GPay / Paytm)",
+    "pay.step2":"Use the UPI ID below or tap 'Open in UPI App'",
+    "pay.step3":"Complete payment and keep the screenshot",
+    "pay.step4":"We will verify within 24 hours and add you to the list",
+    "pay.open":"Open in UPI App","pay.ref":"Reference No.",
+    "pay.help":"Contact us on WhatsApp for assistance.",
+    "pay.noupi":"UPI ID not set yet. Please contact us via the Contact page.",
+    "side.title":"About Your Contribution",
+    "side.body":"• Contribution is completely voluntary.<br>• Organisation is currently in registration process.<br>• Every contribution is accounted transparently.<br>• Contact us for any assistance.",
+    "mem.title":"Membership – Monthly Service Support",
+    "mem.sub":"Support cow care continuously with a fixed monthly contribution. Members receive updates on service activities.",
+    "mem.monthly":"Monthly","mem.yearly":"Yearly (10% off)",
+    "mem.form.title":"Membership Form","mem.form.plan":"Selected Plan","mem.form.name":"Full Name","mem.form.phone":"Mobile Number",
+    "mem.form.email":"Email","mem.form.addr":"Address (optional)","mem.form.agree":"I agree to the terms and monthly contribution.","mem.form.submit":"Start Membership",
+    "mem.ben.title":"Membership Benefits","mem.ben.body":"<li>Your name in supporter list</li><li>Monthly service report</li><li>Invitations to special events</li>",
+    "mem.ben.note":"Membership can be cancelled anytime.",
+    "dn.title":"Supporters Leaderboard","dn.date":"Date","dn.sub":"Heartfelt gratitude to every family supporting the service of Gau Mata.",
+    "ab.title":"About Us","ab.sub":"We strive to provide shelter, fodder and treatment to abandoned, sick and old cows. We believe serving Gau Mata is serving society.",
+    "ab.reg.title":"Registration Status",
+    "ab.reg.body":"This organisation is currently <b>in the registration process</b>. We state this transparently to avoid any confusion. Official information will be published here once registration is complete.",
+    "ab.m1.t":"Our Mission","ab.m1.d":"To give every abandoned cow food, shade and care with dignity.",
+    "ab.m2.t":"Transparency","ab.m2.d":"Every contribution and its use will be shown to supporters.",
+    "ab.m3.t":"Our Team","ab.m3.d":"Sevadars, veterinarians and volunteers serve together every day.",
+    "faq.title":"Frequently Asked Questions",
+    "ct.title":"Contact Us","ct.sub":"Write to us about service or contributions.",
+    "ct.name":"Name","ct.contact":"Mobile or Email","ct.msg":"Message","ct.submit":"Send Message","ct.addrTitle":"Our Address",
+    "ft.tag":"Serving Gau Mata is true worship.","ft.pages":"Pages","ft.contact":"Contact","ft.rights":"All rights reserved",
+    "ft.reg":"Registration in progress · Transparent · Voluntary contributions",
+    "js.chip":"₹{v}",
+    "js.thanks":"Thank you {n}! Your contribution of {a} has been recorded. Reference: {r}",
+    "js.memThanks":"Thank you {n}! Your {p} membership has been recorded. Reference: {r}",
+    "js.errAmt":"Please choose or enter a contribution amount.",
+    "js.errName":"Please enter your name.",
+    "js.errPhone":"Please enter a valid 10-digit mobile number.",
+    "js.errEmail":"Please enter a valid email.",
+    "js.errAgree":"Please accept the terms.",
+    "js.errContact":"Please fill name, contact and message.",
+    "js.saveFail":"Could not save right now. Please try again later.",
+    "js.msgOk":"Your message has been received. We will contact you soon.",
+    "js.anon":"Anonymous Supporter","js.donor":"Supporter","js.member":"Member",
+    "js.empty":"The supporter list will appear here soon.",
+    "js.month":"month","js.year":"year","js.perMonth":"/mo","js.perYear":"/yr",
+    "js.popular":"Most Popular",
+    "js.plan1":"Sadak","js.plan2":"Sevak","js.plan3":"Sanrakshak",
+    "js.goalTxt":"₹{r} raised · Goal ₹{t}",
+    "js.infoEmpty":"Contact information will be added soon.",
+    "js.addr":"Address","js.phone":"Phone","js.email":"Email"
+  }
+};
+
+/* FAQ — honest, no registration claims */
+const FAQ = {
+  hi: [
+    ["क्या यह संगठन पंजीकृत है?","अभी नहीं। हम पारदर्शिता से बता रहे हैं कि संगठन पंजीकरण प्रक्रिया में है। पंजीकरण पूरा होते ही जानकारी यहाँ प्रकाशित की जाएगी।"],
+    ["क्या दान पर टैक्स छूट मिलेगी?","अभी नहीं। 80G प्रमाणन पंजीकरण के बाद ही संभव होगा। अभी सभी सहयोग स्वैच्छिक हैं।"],
+    ["सहयोग का उपयोग कैसे होता है?","हर सहयोग सीधे चारा, इलाज और आश्रय पर खर्च होता है। हम मासिक रूप से पारदर्शी जानकारी साझा करते हैं।"],
+    ["सदस्यता कैसे रोकें?","किसी भी समय संपर्क करके सदस्यता रोकी जा सकती है।"],
+    ["क्या भुगतान सुरक्षित है?","हाँ, सभी भुगतान सीधे UPI के माध्यम से आपके बैंक से किए जाते हैं। हम आपकी बैंक जानकारी नहीं देखते।"]
+  ],
+  en: [
+    ["Is this organisation registered?","Not yet. We transparently state that the organisation is in the registration process. Information will be published once registration is complete."],
+    ["Will I get tax benefit on donation?","Not yet. 80G certification is only possible after registration. Currently all contributions are voluntary."],
+    ["How is the contribution used?","Every contribution goes directly to fodder, treatment and shelter. We share transparent information monthly."],
+    ["How do I cancel membership?","You can cancel anytime by contacting us."],
+    ["Is the payment secure?","Yes, all payments are made via UPI directly from your bank. We do not see your bank details."]
+  ]
+};
+
+const PLANS = [
+  { id:"sadak", key:"js.plan1", base:251,
+    hi:["मासिक सेवा सहयोग","सहयोगी सूची में नाम","मासिक सेवा रिपोर्ट"],
+    en:["Monthly service support","Name in supporters list","Monthly service report"] },
+  { id:"sevak", key:"js.plan2", base:501, pop:true,
+    hi:["ऊपर के सभी लाभ","सेवा कार्यक्रम में भागीदारी","विशेष कार्यक्रम आमंत्रण"],
+    en:["All benefits above","Participation in service events","Invitation to special events"] },
+  { id:"sanrakshak", key:"js.plan3", base:1101,
+    hi:["ऊपर के सभी लाभ","एक गाय का मासिक संरक्षण","विशेष स्मृति"],
+    en:["All benefits above","Monthly sponsorship of one cow","Special recognition"] }
+];
+
+/* =========================================================
+   🔥 DATA LAYER — Firebase + localStorage fallback
+   ========================================================= */
+let db = null;
+try {
+  const configured = FIREBASE_CONFIG.apiKey && !FIREBASE_CONFIG.apiKey.includes("YOUR_") && FIREBASE_CONFIG.projectId;
+  if (configured && window.firebase) {
+    firebase.initializeApp(FIREBASE_CONFIG);
+    db = firebase.firestore();
+    console.log("🔥 Firebase connected");
+  } else {
+    console.log("📦 Using localStorage (Firebase not configured)");
+  }
+} catch (e) { console.error("Firebase init failed:", e); }
+
+const LS = {
+  get(k){ try { return JSON.parse(localStorage.getItem("ekn_"+k) || "[]"); } catch(e){ return []; } },
+  push(k,v){ const a = LS.get(k); a.unshift(v); localStorage.setItem("ekn_"+k, JSON.stringify(a.slice(0,500))); }
+};
+const nowTs = () => new Date().toISOString();
+
+const Store = {
+  async getDonors(){
+    if (db) {
+      try {
+        const s = await db.collection("donors").orderBy("createdAt","desc").limit(300).get();
+        return s.docs.map(d => d.data());
+      } catch(e){ console.warn("Firestore read failed, using localStorage", e); return LS.get("donors"); }
+    }
+    return LS.get("donors");
+  },
+  async addDonation(x){
+    x.status = "pending";
+    x.createdAt = db ? firebase.firestore.FieldValue.serverTimestamp() : nowTs();
+    if (db) await db.collection("donations").add(x);
+    const pub = { name: x.anonymous ? "" : x.name, amount: x.amount, purpose: x.purpose,
+                  anonymous: x.anonymous, createdAt: x.createdAt };
+    if (db) { /* donors सूची में नाम एडमिन पैनल से अप्रूव करने पर जुड़ेगा */ }
+    else { LS.push("donations", x); LS.push("donors", Object.assign({}, pub, { createdAt: nowTs() })); }
+  },
+  async addMember(x){
+    x.status = "pending";
+    x.createdAt = db ? firebase.firestore.FieldValue.serverTimestamp() : nowTs();
+    if (db) await db.collection("memberships").add(x);
+    else LS.push("memberships", x);
+  },
+  async addMessage(x){
+    x.createdAt = db ? firebase.firestore.FieldValue.serverTimestamp() : nowTs();
+    if (db) await db.collection("messages").add(x);
+    else LS.push("messages", x);
+  }
+};
+
+/* =========================================================
+   🧰 HELPERS
+   ========================================================= */
+const $ = id => document.getElementById(id);
+const el = (t,c,x) => { const e = document.createElement(t); if(c) e.className = c; if(x!=null) e.textContent = x; return e; };
+const rupee = n => "₹" + Number(n||0).toLocaleString("en-IN");
+let LANG = localStorage.getItem("ekn_lang") || (document.documentElement.lang === "en" ? "en" : "hi");
+const T = k => (I18N[LANG] && I18N[LANG][k]) || I18N.hi[k] || k;
+const Tf = (k, map) => T(k).replace(/\{(\w+)\}/g, (_,g) => map[g] != null ? map[g] : "");
+
+function fmtDate(t){
+  if (!t) return "";
+  let d = t.toDate ? t.toDate() : new Date(t);
+  if (isNaN(d)) return "";
+  return d.toLocaleDateString(LANG === "hi" ? "hi-IN" : "en-IN", { day:"2-digit", month:"short", year:"numeric" });
+}
+
+function applyLang(l){
+  LANG = l;
+  localStorage.setItem("ekn_lang", l);
+  document.documentElement.lang = l;
+  $("lang").textContent = l === "hi" ? "🌐 EN" : "🌐 हिंदी";
+  document.querySelectorAll("[data-i18n]").forEach(n => n.textContent = T(n.dataset.i18n));
+  document.querySelectorAll("[data-i18n-html]").forEach(n => n.innerHTML = T(n.dataset.i18nHtml));
+  document.querySelectorAll("[data-i18n-ph]").forEach(n => n.placeholder = T(n.dataset.i18nPh));
+  renderPlans();
+  renderFaq();
+  renderChipsLabels();
+  refreshDonors();
+  document.querySelectorAll("#freqSeg button").forEach(b => b.textContent = T(b.dataset.freq === "once" ? "don.once" : "don.monthly"));
+  document.querySelectorAll("#durSeg button").forEach(b => b.textContent = b.dataset.dur === "monthly" ? T("mem.monthly") : T("mem.yearly"));
+  fillInfo($("cinfo")); fillInfo($("finfo"));
+}
+
+/* =========================================================
+   📊 STATS + GOAL
+   ========================================================= */
+let donorCache = [];
+function refreshStats(){
+  const total = donorCache.reduce((s,d) => s + (Number(d.amount)||0), 0);
+  $("stDonors").textContent = donorCache.length;
+  $("stRaised").textContent = rupee(total);
+  $("stCows").textContent = SITE.cows > 0 ? SITE.cows : "—";
+  const goal = Number(SITE.goal)||1;
+  const pct = Math.min(100, Math.round(total / goal * 100));
+  $("goalBar").style.width = pct + "%";
+  $("goalPct").textContent = pct + "%";
+  $("goalTxt").textContent = Tf("js.goalTxt", {
+    r: Number(total).toLocaleString("en-IN"),
+    t: Number(goal).toLocaleString("en-IN")
+  });
+}
+
+function fillList(ul, list, limit){
+  ul.textContent = "";
+  if (!list.length){ ul.appendChild(el("li","empty", T("js.empty"))); return; }
+  list.slice(0, limit || list.length).forEach(x => {
+    const li = el("li");
+    const left = el("span");
+    const name = (x.anonymous || !x.name) ? T("js.anon") : x.name;
+    left.appendChild(document.createTextNode(name));
+    if (x.purpose){ left.appendChild(document.createTextNode(" · ")); left.appendChild(el("span","sub", x.purpose)); }
+    const d = fmtDate(x.createdAt);
+    if (d){ left.appendChild(document.createElement("br")); left.appendChild(el("span","sub", d)); }
+    li.appendChild(left);
+    if (x.amount) li.appendChild(el("span","amt", rupee(x.amount)));
+    ul.appendChild(li);
+  });
+}
+
+function tsMs(x){
+  if (!x) return 0;
+  const d = x.toDate ? x.toDate() : new Date(x);
+  const n = d.getTime();
+  return isNaN(n) ? 0 : n;
+}
+function renderBoard(list){
+  const box = $("board");
+  box.textContent = "";
+  if (!list.length){
+    const ul = el("ul","donors"); ul.appendChild(el("li","empty", T("js.empty"))); box.appendChild(ul); return;
+  }
+  const rows = [...list].sort((a,b) => (Number(b.amount)||0) - (Number(a.amount)||0) || tsMs(a.createdAt) - tsMs(b.createdAt));
+  const nm = x => (x.anonymous || !x.name) ? T("js.anon") : x.name;
+  const top = rows.slice(0,3).filter(x => Number(x.amount) > 0);
+  if (top.length){
+    const pod = el("div","lb-podium");
+    top.forEach((x,i) => {
+      const c = el("div","pod r" + (i+1));
+      c.appendChild(el("div","medal", String(i+1)));
+      c.appendChild(el("div","pn", nm(x)));
+      c.appendChild(el("div","pa", rupee(x.amount)));
+      const d = fmtDate(x.createdAt);
+      if (d) c.appendChild(el("div","pd", d));
+      pod.appendChild(c);
+    });
+    box.appendChild(pod);
+  }
+  const rest = rows.slice(top.length);
+  rest.forEach((x,i) => {
+    const r = el("div","lb-row");
+    r.appendChild(el("div","rk", String(top.length + i + 1)));
+    const mid = el("div");
+    mid.appendChild(el("div","nm", nm(x)));
+    const d = fmtDate(x.createdAt);
+    if (d) mid.appendChild(el("div","dt", T("dn.date") + ": " + d));
+    r.appendChild(mid);
+    r.appendChild(el("div","am", Number(x.amount) > 0 ? rupee(x.amount) : "—"));
+    box.appendChild(r);
+  });
+}
+
+async function refreshDonors(){
+  donorCache = await Store.getDonors();
+  fillList($("recent"), donorCache, 4);
+  renderBoard(donorCache);
+  refreshStats();
+}
+
+/* =========================================================
+   🎯 ROUTING
+   ========================================================= */
+const PAGES = ["home","donate","member","donors","about","contact"];
+function route(){
+  let h = (location.hash || "#home").slice(1);
+  if (PAGES.indexOf(h) < 0) h = "home";
+  PAGES.forEach(p => $(p).classList.toggle("on", p === h));
+  document.querySelectorAll("nav a").forEach(a => a.classList.toggle("on", a.dataset.p === h));
+  $("nav").classList.remove("open");
+  $("mb").setAttribute("aria-expanded","false");
+  window.scrollTo(0, 0);
+  reveal();
+}
+
+/* =========================================================
+   💸 DONATION FORM
+   ========================================================= */
+const PRESETS = [101, 501, 1100, 2100, 5100];
+let FREQ = "once";
+let selectedPlan = PLANS[1].id;
+let DUR = "monthly";
+
+function renderChipsLabels(){
+  document.querySelectorAll("#chips .chip").forEach((c,i) => c.textContent = Tf("js.chip", { v: PRESETS[i] }));
+}
+
+function buildChips(){
+  const box = $("chips"); box.textContent = "";
+  PRESETS.forEach(v => {
+    const b = el("button","chip", Tf("js.chip",{v})); b.type = "button";
+    b.onclick = () => { $("amt").value = v; syncChips(); };
+    box.appendChild(b);
+  });
+  renderChipsLabels();
+}
+function syncChips(){
+  const val = String($("amt").value);
+  document.querySelectorAll("#chips .chip").forEach((c,i) => c.classList.toggle("sel", val === String(PRESETS[i])));
+}
+
+function buildDonateForm(){
+  buildChips();
+  $("amt").oninput = syncChips;
+  document.querySelectorAll("#freqSeg button").forEach(b => {
+    b.onclick = () => {
+      FREQ = b.dataset.freq;
+      document.querySelectorAll("#freqSeg button").forEach(x => x.classList.toggle("sel", x === b));
+    };
+  });
+
+  $("df").onsubmit = async e => {
+    e.preventDefault();
+    const m = $("dm");
+    const a = Number($("amt").value);
+    const n = $("nm").value.trim();
+    const p = $("ph").value.trim();
+    const em = $("em").value.trim();
+    const anon = $("anon").checked;
+
+    if (!(a > 0)) return showMsg(m, T("js.errAmt"), true);
+    if (!n) return showMsg(m, T("js.errName"), true);
+    if (!/^[0-9]{10}$/.test(p)) return showMsg(m, T("js.errPhone"), true);
+    if (em && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) return showMsg(m, T("js.errEmail"), true);
+
+    const btn = e.target.querySelector("button[type=submit]");
+    btn.disabled = true;
+
+    const rec = {
+      name: n, phone: p, email: em, amount: a, frequency: FREQ,
+      purpose: $("pur").value, anonymous: anon, currency: "INR"
+    };
+    const ref = "EKZ" + Date.now().toString(36).toUpperCase();
+
+    try {
+      await Store.addDonation(rec);
+      showMsg(m, Tf("js.thanks", { n, a: rupee(a), r: ref }), false);
+      openPayBox(a, ref);
+      e.target.reset(); syncChips(); FREQ = "once";
+      document.querySelectorAll("#freqSeg button").forEach(x => x.classList.toggle("sel", x.dataset.freq === "once"));
+      await refreshDonors();
+    } catch (err) {
+      console.error(err);
+      showMsg(m, T("js.saveFail"), true);
+    } finally { btn.disabled = false; }
+  };
+}
+
+function openPayBox(amount, ref){
+  const box = $("paybox");
+  if (!SITE.upi){
+    $("upiId").textContent = "—";
+    $("upiBtn").style.display = "none";
+    const n = document.createElement("p");
+    n.className = "sub";
+    n.textContent = T("pay.noupi");
+    if (!$("paybox").querySelector(".noupi")){
+      n.classList.add("noupi");
+      $("paybox").appendChild(n);
+    }
+  } else {
+    $("upiId").textContent = SITE.upi;
+    const note = encodeURIComponent("Contribution " + ref);
+    $("upiBtn").href = "upi://pay?pa=" + encodeURIComponent(SITE.upi) +
+      "&pn=" + encodeURIComponent(SITE.name) +
+      "&am=" + amount + "&cu=INR&tn=" + note;
+    $("upiBtn").style.display = "";
+  }
+  $("refId").textContent = ref;
+  box.classList.add("show");
+  box.scrollIntoView({ behavior:"smooth", block:"center" });
+}
+
+function showMsg(m, txt, err){
+  m.textContent = txt;
+  m.className = "msg show" + (err ? " err" : "");
+}
+
+/* =========================================================
+   ⭐ MEMBERSHIP
+   ========================================================= */
+function planPrice(base){
+  return DUR === "yearly" ? Math.round(base * 12 * 0.9) : base;
+}
+
+function renderPlans(){
+  const box = $("plans"); box.textContent = "";
+  PLANS.forEach(pl => {
+    const price = planPrice(pl.base);
+    const card = el("div","plan" + (pl.pop ? " pop":""));
+    if (pl.pop) card.dataset.pop = T("js.popular");
+    card.appendChild(el("h3", null, T(pl.key)));
+    const pr = el("div","price");
+    pr.appendChild(document.createTextNode(rupee(price)));
+    pr.appendChild(el("small", null, DUR === "yearly" ? T("js.perYear") : T("js.perMonth")));
+    card.appendChild(pr);
+    const ul = el("ul");
+    (LANG === "en" ? pl.en : pl.hi).forEach(f => ul.appendChild(el("li", null, f)));
+    card.appendChild(ul);
+    const btn = el("button","btn wide" + (pl.pop ? "" : " dark"), T("mem.form.submit"));
+    btn.type = "button";
+    btn.onclick = () => {
+      selectedPlan = pl.id;
+      $("mplan").value = pl.id;
+      location.hash = "#member";
+      setTimeout(() => $("mf").scrollIntoView({ behavior:"smooth", block:"center" }), 120);
+    };
+    card.appendChild(btn);
+    box.appendChild(card);
+  });
+
+  const sel = $("mplan");
+  const cur = sel.value || selectedPlan;
+  sel.textContent = "";
+  PLANS.forEach(pl => {
+    const o = el("option", null, T(pl.key) + " – " + rupee(planPrice(pl.base)) + (DUR === "yearly" ? T("js.perYear") : T("js.perMonth")));
+    o.value = pl.id; sel.appendChild(o);
+  });
+  sel.value = cur;
+}
+
+function buildMemberForm(){
+  renderPlans();
+  document.querySelectorAll("#durSeg button").forEach(b => {
+    b.onclick = () => {
+      DUR = b.dataset.dur;
+      document.querySelectorAll("#durSeg button").forEach(x => x.classList.toggle("sel", x === b));
+      renderPlans();
+    };
+  });
+
+  $("mf").onsubmit = async e => {
+    e.preventDefault();
+    const m = $("mm");
+    const planId = $("mplan").value;
+    const pl = PLANS.find(p => p.id === planId) || PLANS[0];
+    const n = $("mn").value.trim();
+    const p = $("mp").value.trim();
+    const em = $("me").value.trim();
+
+    if (!n) return showMsg(m, T("js.errName"), true);
+    if (!/^[0-9]{10}$/.test(p)) return showMsg(m, T("js.errPhone"), true);
+    if (em && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) return showMsg(m, T("js.errEmail"), true);
+    if (!$("magree").checked) return showMsg(m, T("js.errAgree"), true);
+
+    const btn = e.target.querySelector("button[type=submit]");
+    btn.disabled = true;
+
+    const rec = {
+      name: n, phone: p, email: em, address: $("mad").value.trim(),
+      plan: planId, planName: T(pl.key), duration: DUR,
+      amount: planPrice(pl.base), currency: "INR",
+      frequency: DUR === "yearly" ? "yearly" : "monthly"
+    };
+    const ref = "EKM" + Date.now().toString(36).toUpperCase();
+
+    try {
+      await Store.addMember(rec);
+      showMsg(m, Tf("js.memThanks", { n, p: T(pl.key), r: ref }), false);
+      openPayBox(rec.amount, ref);
+      e.target.reset();
+    } catch (err) {
+      console.error(err);
+      showMsg(m, T("js.saveFail"), true);
+    } finally { btn.disabled = false; }
+  };
+}
+
+/* =========================================================
+   ❓ FAQ
+   ========================================================= */
+function renderFaq(){
+  const box = $("faq"); box.textContent = "";
+  (FAQ[LANG] || FAQ.hi).forEach(([q,a]) => {
+    const d = document.createElement("details");
+    d.className = "faq";
+    const s = document.createElement("summary");
+    s.textContent = q;
+    const p = document.createElement("p");
+    p.textContent = a;
+    d.appendChild(s); d.appendChild(p);
+    box.appendChild(d);
+  });
+}
+
+/* =========================================================
+   ✉️ CONTACT
+   ========================================================= */
+function buildContact(){
+  $("cf").onsubmit = async e => {
+    e.preventDefault();
+    const m = $("cmsg");
+    const n = $("cn").value.trim();
+    const c = $("cp").value.trim();
+    const t = $("cm").value.trim();
+    if (!n || !c || !t) return showMsg(m, T("js.errContact"), true);
+    const btn = e.target.querySelector("button[type=submit]");
+    btn.disabled = true;
+    try {
+      await Store.addMessage({ name:n, contact:c, message:t });
+      showMsg(m, T("js.msgOk"), false);
+      e.target.reset();
+    } catch (err) {
+      console.error(err);
+      showMsg(m, T("js.saveFail"), true);
+    } finally { btn.disabled = false; }
+  };
+}
+
+/* =========================================================
+   ℹ️ SITE INFO
+   ========================================================= */
+function fillInfo(box){
+  if (!box) return;
+  box.textContent = "";
+  const rows = [[T("js.addr"), SITE.address], [T("js.phone"), SITE.phone], [T("js.email"), SITE.email]];
+  let any = false;
+  rows.forEach(([label, val]) => {
+    if (val){ any = true; box.appendChild(el("p", null, label + ": " + val)); }
+  });
+  if (!any) box.appendChild(el("p","sub", T("js.infoEmpty")));
+}
+
+function initSite(){
+  document.querySelectorAll("[data-site=name]").forEach(n => n.textContent = SITE.name);
+  $("yr").textContent = new Date().getFullYear();
+
+  if (SITE.whatsapp){
+    $("wa").style.display = "";
+    $("wa").href = "https://wa.me/" + String(SITE.whatsapp).replace(/\D/g,"") + "?text=" +
+      encodeURIComponent("नमस्ते, मुझे गौ सेवा के बारे में जानकारी चाहिए। / Hello, I would like to know more about cow service.");
+  } else {
+    $("wa").style.display = "none";
+  }
+}
+
+/* =========================================================
+   ✨ MOTION
+   ========================================================= */
+let io = null;
+function reveal(){
+  if (!io) return;
+  document.querySelectorAll(".page.on .card, .page.on .step, .page.on h1, .page.on h2, .page.on .band .wrap, .page.on ul.donors, .page.on .plan, .page.on .goal, .page.on .faq").forEach((n,i) => {
+    if (n.classList.contains("rv")) return;
+    n.classList.add("rv");
+    n.style.transitionDelay = (i % 4) * 80 + "ms";
+    io.observe(n);
+  });
+}
+
+function initMotion(){
+  const hero = $("hero");
+  if (hero){
+    for (let i = 0; i < 14; i++){
+      const p = el("i","petal");
+      const s = 6 + Math.random() * 10;
+      p.style.cssText = "left:" + (Math.random()*100) + "%;width:" + s + "px;height:" + s +
+        "px;animation-duration:" + (9 + Math.random()*10) + "s;animation-delay:-" + (Math.random()*16) + "s";
+      hero.appendChild(p);
+    }
+  }
+  if ("IntersectionObserver" in window){
+    io = new IntersectionObserver(es => {
+      es.forEach(e => { if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+  }
+}
+
+/* =========================================================
+   🚀 START
+   ========================================================= */
+/* =========================================================
+   ⚙️ SETTINGS — एडमिन पैनल की सेटिंग (Firestore: settings/site) से अपने-आप अपडेट
+   ========================================================= */
+const SITE_KEYS = ["name","whatsapp","phone","email","address","upi","goal","cows"];
+function mergeSite(s){
+  if (!s) return;
+  SITE_KEYS.forEach(k => { if (s[k] !== undefined && s[k] !== null) SITE[k] = s[k]; });
+}
+function loadCachedSite(){
+  try { mergeSite(JSON.parse(localStorage.getItem("ekn_site") || "null")); } catch(e){}
+}
+async function loadRemoteSite(){
+  if (!db) return false;
+  try {
+    const d = await db.collection("settings").doc("site").get();
+    if (!d.exists) return false;
+    mergeSite(d.data());
+    try { localStorage.setItem("ekn_site", JSON.stringify(d.data())); } catch(e){}
+    return true;
+  } catch(e){ console.warn("settings load failed", e); return false; }
+}
+function applySite(){
+  initSite();
+  fillInfo($("cinfo"));
+  fillInfo($("finfo"));
+  refreshStats();
+}
+
+(function init(){
+  loadCachedSite();
+  initSite();
+  buildDonateForm();
+  buildMemberForm();
+  buildContact();
+  initMotion();
+  applyLang(LANG);
+  fillInfo($("cinfo"));
+  fillInfo($("finfo"));
+
+  $("lang").onclick = () => applyLang(LANG === "hi" ? "en" : "hi");
+  $("mb").onclick = function(){
+    const open = $("nav").classList.toggle("open");
+    this.setAttribute("aria-expanded", open);
+  };
+  window.addEventListener("hashchange", route);
+  route();
+  refreshDonors();
+  setTimeout(refreshStats, 400);
+  loadRemoteSite().then(ok => { if (ok) applySite(); });
+})();
+</script>
+</body>
+</html>
